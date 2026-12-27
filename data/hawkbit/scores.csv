@@ -1,0 +1,13 @@
+controller,model_score,file_complexity
+MgmtActionResource,0.2063340406466589,5.0
+MgmtDistributionSetResource,0.6601367691364777,32.0
+MgmtDistributionSetTagResource,0.1434649932509475,15.0
+MgmtDistributionSetTypeResource,0.1850217004834382,19.0
+MgmtRolloutResource,0.7399764730424164,37.0
+MgmtSoftwareModuleResource,0.3265583736609425,36.0
+MgmtSoftwareModuleTypeResource,0.1079808139752303,8.0
+MgmtTargetFilterQueryResource,0.179607144520498,14.0
+MgmtTargetResource,0.5443250668943973,56.0
+MgmtTargetTagResource,0.3521202342812694,20.0
+MgmtTargetTypeResource,0.1577237249086046,11.0
+MgmtTenantManagementResource,0.2375436395500498,19.0
