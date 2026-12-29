@@ -101,12 +101,13 @@ def single_features(reps):
         rows.append((r, h8, a8, h5, a5))
     t = pd.DataFrame(rows, columns=["ranking", "hits8", "auc8", "hits5", "auc5"]).set_index("ranking")
     shown = t.loc[list(NAMES)].sort_values("auc8")
-    other = t.drop(index=list(NAMES))
+    # log_ctrl_complexity gives the same ranking as file complexity, so it is not repeated here
+    other = t.drop(index=list(NAMES) + ["log_ctrl_complexity"])
 
     print("\nTable 5.15  single-feature rankings and the model")
     print(f"{'ranking':24s} {'hits (8)':>11s} {'AUC-PR (8)':>13s} {'hits (5)':>11s} {'AUC-PR (5)':>13s}")
     rng = lambda c, f: f"{other[c].min():{f}}-{other[c].max():{f}}"
-    print(f"{'Other ten features':24s} {rng('hits8', '.2f'):>11s} {rng('auc8', '.3f'):>13s} "
+    print(f"{'Other nine features':24s} {rng('hits8', '.2f'):>11s} {rng('auc8', '.3f'):>13s} "
           f"{rng('hits5', '.2f'):>11s} {rng('auc5', '.3f'):>13s}")
     for r, v in shown.iterrows():
         print(f"{NAMES[r]:24s} {v.hits8:11.2f} {v.auc8:13.3f} {v.hits5:11.2f} {v.auc5:13.3f}")
